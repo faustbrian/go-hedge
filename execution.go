@@ -307,7 +307,7 @@ func Do[T any](ctx context.Context, policy *Policy[T], factory AttemptFactory[T]
 	publication := &publicationState{}
 	completions := make(chan attemptCompletion[T], config.MaxHedges+1)
 
-	closeExecution := func() {
+	closeExecution := func() { //nolint:contextcheck // contextcheck reports this closure for its dispose calls, which run on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 		publication.close()
 		cancelAttempts()
 		totalCancel()
@@ -390,7 +390,7 @@ func Do[T any](ctx context.Context, policy *Policy[T], factory AttemptFactory[T]
 		return zero, report, &ExecutionError{cause: err}
 	}
 
-	processCompletion := func(completion attemptCompletion[T]) (T, error, bool) {
+	processCompletion := func(completion attemptCompletion[T]) (T, error, bool) { //nolint:contextcheck // contextcheck reports this closure for its dispose calls, which run on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 		active--
 		releaseCompletion(completion)
 		if completion.classification == ClassificationSuccess && completion.classificationErr == nil {
@@ -439,7 +439,7 @@ func Do[T any](ctx context.Context, policy *Policy[T], factory AttemptFactory[T]
 			selected := deterministicSelection(failures)
 			report.SelectedOrdinal = selected.result.Ordinal
 			emit(config.Observer, Observation{Outcome: OutcomeAllAttemptsFailed, Ordinal: selected.result.Ordinal, Resource: config.Resource, Endpoint: selected.endpoint})
-			disposeExcept(config, failures, selected.result.Ordinal, cleanup)
+			disposeExcept(config, failures, selected.result.Ordinal, cleanup) //nolint:contextcheck // disposal runs on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 			closeExecution()
 			return selected.result.Value, report, &ExecutionError{cause: completionError(selected)}
 		}
@@ -473,7 +473,7 @@ func Do[T any](ctx context.Context, policy *Policy[T], factory AttemptFactory[T]
 			}
 			if admissionErr != nil && !sharedBudget.capacityDenial(admissionErr) {
 				report.Reason = ReasonBudgetFailure
-				disposeAll(config, failures, cleanup)
+				disposeAll(config, failures, cleanup) //nolint:contextcheck // disposal runs on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 				closeExecution()
 				return zero, report, &ExecutionError{cause: admissionErr}
 			}
@@ -485,7 +485,7 @@ func Do[T any](ctx context.Context, policy *Policy[T], factory AttemptFactory[T]
 				if err := launch(attemptCtx, info, permit); err != nil {
 					if config.FactoryFailureMode == FactoryFailureStop {
 						report.Reason = ReasonFactoryFailure
-						disposeAll(config, failures, cleanup)
+						disposeAll(config, failures, cleanup) //nolint:contextcheck // disposal runs on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 						closeExecution()
 						return zero, report, &ExecutionError{cause: err}
 					}
@@ -501,7 +501,7 @@ func Do[T any](ctx context.Context, policy *Policy[T], factory AttemptFactory[T]
 			nextHedge++
 			if err := scheduleNext(); err != nil {
 				report.Reason = ReasonDelayFailure
-				disposeAll(config, failures, cleanup)
+				disposeAll(config, failures, cleanup) //nolint:contextcheck // disposal runs on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 				closeExecution()
 				return zero, report, &ExecutionError{cause: err}
 			}
@@ -515,7 +515,7 @@ func Do[T any](ctx context.Context, policy *Policy[T], factory AttemptFactory[T]
 			}
 			report.Reason = ReasonCallerCanceled
 			emit(config.Observer, Observation{Outcome: OutcomeCallerCanceled, Resource: config.Resource})
-			disposeAll(config, failures, cleanup)
+			disposeAll(config, failures, cleanup) //nolint:contextcheck // disposal runs on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 			closeExecution()
 			return zero, report, &CanceledError{cause: ctx.Err()}
 		case <-totalCtx.Done():
@@ -525,13 +525,13 @@ func Do[T any](ctx context.Context, policy *Policy[T], factory AttemptFactory[T]
 			if err := ctx.Err(); err != nil {
 				report.Reason = ReasonCallerCanceled
 				emit(config.Observer, Observation{Outcome: OutcomeCallerCanceled, Resource: config.Resource})
-				disposeAll(config, failures, cleanup)
+				disposeAll(config, failures, cleanup) //nolint:contextcheck // disposal runs on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 				closeExecution()
 				return zero, report, &CanceledError{cause: err}
 			}
 			report.Reason = ReasonTotalDeadline
 			emit(config.Observer, Observation{Outcome: OutcomeTotalDeadline, Resource: config.Resource})
-			disposeAll(config, failures, cleanup)
+			disposeAll(config, failures, cleanup) //nolint:contextcheck // disposal runs on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 			closeExecution()
 			return zero, report, &DeadlineError{}
 		case completion := <-completions:
@@ -623,7 +623,7 @@ func runAttempt[T any](parent context.Context, config Config[T], info AttemptInf
 		emit(config.Observer, Observation{Outcome: OutcomeAttemptCompleted, Ordinal: info.Ordinal, Delay: info.Delay, Duration: completion.completed.Sub(started), Resource: config.Resource, Endpoint: endpoint, Classification: classification})
 	} else {
 		releaseCompletion(completion)
-		dispose(config, value, cleanup, info, endpoint, completion.completed.Sub(started))
+		dispose(config, value, cleanup, info, endpoint, completion.completed.Sub(started)) //nolint:contextcheck // disposal runs on a fresh cleanup context by design so caller cancellation cannot block resource reclamation.
 	}
 	cleanup.finish()
 }

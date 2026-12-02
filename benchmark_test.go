@@ -2,6 +2,7 @@ package hedge_test
 
 import (
 	"context"
+	"math"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -78,11 +79,17 @@ func BenchmarkFailsafeGoTwoHedgeWinner(benchmark *testing.B) {
 func benchmarkFailsafeHedgeWinner(benchmark *testing.B, maxHedges int) {
 	policy := hedgepolicy.NewBuilderWithDelay[int](time.Nanosecond).WithMaxHedges(maxHedges).Build()
 	executor := failsafe.With(policy)
+	var hedgeLimit uint32
+	if maxHedges >= 0 && maxHedges <= math.MaxUint32 {
+		hedgeLimit = uint32(maxHedges)
+	} else {
+		benchmark.Fatalf("maxHedges = %d is outside uint32", maxHedges)
+	}
 	benchmark.ReportAllocs()
 	for benchmark.Loop() {
 		var calls atomic.Uint32
 		_, _ = executor.GetWithExecution(func(execution failsafe.Execution[int]) (int, error) {
-			if calls.Add(1) <= uint32(maxHedges) { //nolint:gosec // benchmark inputs are the constants 1 and 2
+			if calls.Add(1) <= hedgeLimit {
 				<-execution.Canceled()
 				return 0, context.Canceled
 			}
