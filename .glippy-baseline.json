@@ -16,6 +16,13 @@
       "count": 1
     },
     {
+      "rule_id": "context/no-background",
+      "path": "execution.go",
+      "message_key": "nobackground",
+      "source_fingerprint": "33e3a8934d975737891c70ea55a1e7ac7d4c11dbe5e64f838897e9ae3799d0aa",
+      "count": 1
+    },
+    {
       "rule_id": "missing-enum-switch-case",
       "path": "policy.go",
       "message_key": "missing-cases",
