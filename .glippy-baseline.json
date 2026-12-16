@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "entries": [
+    {
+      "rule_id": "nil-flow",
+      "path": "coverage_contract_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "c5da8af0e650d95635ff7593fbe17bf549c84de63c66ab83bb0162daae1e3b3d",
+      "count": 1
+    },
+    {
+      "rule_id": "callee-drops-context",
+      "path": "execution.go",
+      "message_key": "callee-drops-context",
+      "source_fingerprint": "7803f3296b9132a182f6bf65551c8fcba7509f9284561cef768ca5d91033cb0f",
+      "count": 1
+    },
+    {
+      "rule_id": "missing-enum-switch-case",
+      "path": "policy.go",
+      "message_key": "missing-cases",
+      "source_fingerprint": "b614446a317db8a64443df8d2d67652098336f11f901da54d4122c19deb9ad08",
+      "count": 1
+    },
+    {
+      "rule_id": "sentinel-error-comparison",
+      "path": "resilience_budget.go",
+      "message_key": "sentinel-comparison",
+      "source_fingerprint": "5daa2579766ea6f9c18673b0ade3710a390cc44bfa8688cf3448e9ce6fcf2ec4",
+      "count": 1
+    },
+    {
+      "rule_id": "sentinel-error-comparison",
+      "path": "resilience_budget.go",
+      "message_key": "sentinel-comparison",
+      "source_fingerprint": "9d0f383b30e97c338b5622485d4c22366fe359c9ebb6b5e778863f38cf7c2ca9",
+      "count": 1
+    },
+    {
+      "rule_id": "resource-not-closed",
+      "path": "resilience_budget_test.go",
+      "message_key": "resource-not-closed",
+      "source_fingerprint": "8f613e1fc5862746094c3322b60dbe85ad45e865569ccf0cf6f84fea088df8ba",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "resilience_v2_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "87e3711283de320859a9141f69840c4e3442f80d86a99058f67cc2c3f5f9d70a",
+      "count": 1
+    },
+    {
+      "rule_id": "nil-flow",
+      "path": "resilience_v2_test.go",
+      "message_key": "nil-method-call",
+      "source_fingerprint": "a810f9630634093bda409c04472dc72909ffd9b5076e250585d2c90ed1801c43",
+      "count": 1
+    }
+  ]
+}
