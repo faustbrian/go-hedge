@@ -15,7 +15,7 @@ if [[ "${1:-}" == "--update" ]]; then
 	exit 0
 fi
 if [[ ! -f "$baseline" ]]; then
-	echo "$baseline is missing; run make api-update" >&2
+	echo "$baseline is missing; run scripts/check-api-compat.sh --update" >&2
 	exit 1
 fi
 diff -u "$baseline" "$current"

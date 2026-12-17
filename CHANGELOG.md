@@ -4,6 +4,13 @@
 
 ### Changed
 
+- Run CI with this repository's own `scripts/check.sh` and standard tools
+  pinned in `tools/go.mod`: `go vet`, race-enabled tests, glippy, govulncheck,
+  gosec, gitleaks and apidiff, plus the repository's architecture, public API,
+  clean-consumer, dependency and documentation checks and a fuzz smoke. The
+  repository no longer depends on go-library-tools; `.golib.yaml`,
+  `modules.json`, `packages.json`, the Makefiles, the cspell setup, the API
+  text baseline and the `.verification` evidence are removed.
 - Consume the published Resilience v2 shared budget while retaining the explicit
   v1 route and existing Hedge API. Reject contexts carrying both scope versions
   before factory invocation or charging either budget, preserve borrowed
