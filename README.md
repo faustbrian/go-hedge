@@ -2,7 +2,6 @@
 
 [![CI](https://github.com/faustbrian/go-hedge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/faustbrian/go-hedge/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/badge/CodeQL-required-blue)](https://github.com/faustbrian/go-hedge/actions/workflows/ci.yml)
-[![Mutation](https://img.shields.io/badge/mutation-local_or_scheduled-blue)](CONTRIBUTING.md#verification)
 [![Documentation](https://img.shields.io/badge/docs-structural_checks_in_CI-blue)](docs/)
 [![Go Reference](https://pkg.go.dev/badge/github.com/faustbrian/go-hedge.svg)](https://pkg.go.dev/github.com/faustbrian/go-hedge)
 [![Release](https://img.shields.io/github/v/release/faustbrian/go-hedge?sort=semver)](https://github.com/faustbrian/go-hedge/releases)
@@ -123,11 +122,10 @@ starts no goroutines.
 
 ## Development
 
-Start with `go test ./...` or a focused package/test selector. `make check` and
-`make ci` use bounded checks with the public verifier declared in `.golib.yaml`,
-including the named concurrency/lifecycle race assertions. See
-[contributor verification](CONTRIBUTING.md#verification) for focused fuzzing,
-optional local mutation and explicit full/release qualification.
+Start with `go test ./...` or a focused package/test selector. Run
+`scripts/check.sh` for the same checks CI runs. See
+[contributor verification](CONTRIBUTING.md#verification) for focused fuzzing
+and the repository's additional CI checks.
 
 ## Documentation
 
@@ -141,7 +139,3 @@ optional local mutation and explicit full/release qualification.
 - [Security policy and reporting guidance](SECURITY.md)
 - [Compatibility policy](COMPATIBILITY.md)
 - [Release history](CHANGELOG.md)
-
-For ecosystem-wide selection and ownership guidance, see the versioned
-[Golib ecosystem index](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/README.md)
-and its [Resilience family](https://github.com/faustbrian/go-library-tools/blob/v1.8.4/docs/ecosystem/design-language.md#package-families-and-selection).

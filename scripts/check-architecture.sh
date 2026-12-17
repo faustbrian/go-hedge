@@ -8,7 +8,7 @@ production_go_files() {
 	fi
 	printf '%s\n' "$files" | while IFS= read -r file; do
 		case "$file" in
-		*_test.go | .golib-tooling/* | .verification/*) continue ;;
+		*_test.go) continue ;;
 		esac
 		printf '%s\n' "$file"
 	done

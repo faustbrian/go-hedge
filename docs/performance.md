@@ -10,7 +10,7 @@ contention, work amplification, and whether each competitor uses the same
 dynamic delays, budgets, endpoint diversity, and cleanup contract.
 
 Lower latency without equivalent amplification and ownership semantics is not
-an equivalent comparison. Run `make benchmark` for the checked-in microbenchmarks.
+an equivalent comparison. Run `go test -run '^$' -bench . ./...` for the checked-in microbenchmarks.
 The Failsafe-Go no-hedge benchmark uses v0.9.8 with one configured hedge;
 Failsafe-Go's benchmarked API does not provide this module's mandatory replay
 declaration, disposer, cleanup wait handle, or identical shared-budget result
